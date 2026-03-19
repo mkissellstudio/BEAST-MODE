@@ -114,60 +114,10 @@ header {
   margin-top: 6px;
 }
 
-/* ========== WORKOUT TIMER ========== */
-.timer-widget {
-  background: var(--surface);
-  border: 1px solid var(--border-bright);
-  border-radius: 12px;
-  padding: 20px 24px;
-  min-width: 220px;
-  position: relative;
-  overflow: hidden;
-}
-
-.timer-widget::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--orange), transparent);
-}
-
-.timer-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.timer-display {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 48px;
-  color: var(--orange);
-  line-height: 1;
-  letter-spacing: 3px;
-  transition: all 0.1s;
-}
-
-.timer-display.alert {
-  color: var(--red);
-  text-shadow: var(--glow-red);
-  animation: pulse-red 0.5s infinite alternate;
-}
-
+/* ========== SHARED TIMER COMPONENTS ========== */
 @keyframes pulse-red {
   from { transform: scale(1); }
   to { transform: scale(1.05); }
-}
-
-.timer-controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-  align-items: center;
 }
 
 .timer-btn {
@@ -189,13 +139,6 @@ header {
 .timer-btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
 .timer-btn.primary:hover { background: var(--orange-dim); }
 
-.rest-presets {
-  display: flex;
-  gap: 5px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
-
 .preset-btn {
   background: var(--card);
   border: 1px solid var(--border);
@@ -212,15 +155,6 @@ header {
 .preset-btn:hover, .preset-btn.active {
   border-color: var(--amber);
   color: var(--amber);
-}
-
-.rest-label {
-  font-size: 10px;
-  color: var(--muted);
-  font-family: 'Barlow Condensed';
-  letter-spacing: 2px;
-  margin-top: 4px;
-  text-transform: uppercase;
 }
 
 /* ========== PROGRESS BAR ========== */
@@ -852,27 +786,95 @@ header {
 ::-webkit-scrollbar-track { background: var(--black); }
 ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
 
-/* ========== WORKOUT RUNNING OVERLAY ========== */
-.workout-banner {
+/* ========== BOTTOM BAR (sempre visibile) ========== */
+.bottom-bar {
   position: fixed;
   bottom: 0; left: 0; right: 0;
-  background: linear-gradient(90deg, #0f0f0f, #1a0800, #0f0f0f);
+  background: linear-gradient(90deg, #0d0d0d, #150800, #0d0d0d);
   border-top: 2px solid var(--orange);
-  padding: 12px 24px;
-  display: none;
+  padding: 10px 24px;
+  display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0;
   z-index: 100;
-  box-shadow: 0 -4px 30px rgba(255,77,0,0.2);
+  box-shadow: 0 -4px 40px rgba(255,77,0,0.18);
+  min-height: 80px;
 }
 
-.workout-banner.visible { display: flex; }
+.bottom-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
 
-.banner-time {
+.rest-section { justify-content: flex-start; }
+.workout-section { justify-content: flex-end; }
+
+.bottom-section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 100%;
+  margin-bottom: -8px;
+}
+
+.bottom-timer-display {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 32px;
+  font-size: 38px;
   color: var(--orange);
-  letter-spacing: 4px;
+  letter-spacing: 3px;
+  line-height: 1;
+  transition: all 0.1s;
+}
+
+.bottom-timer-display.alert {
+  color: var(--red);
+  text-shadow: var(--glow-red);
+  animation: pulse-red 0.5s infinite alternate;
+}
+
+.bottom-timer-display.workout-time {
+  color: var(--amber);
+}
+
+.bottom-progress {
+  width: 80px;
+  margin-top: 0 !important;
+  align-self: center;
+}
+
+.bottom-presets {
+  display: flex;
+  gap: 4px;
+  align-self: center;
+}
+
+.bottom-controls {
+  display: flex;
+  gap: 6px;
+  align-self: center;
+}
+
+.bottom-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--border-bright);
+  margin: 0 20px;
+  flex-shrink: 0;
+}
+
+.workout-idle-msg {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-style: italic;
 }
 
 .banner-label {
@@ -901,6 +903,12 @@ header {
 
 .banner-stop:hover { background: var(--red); color: #fff; }
 
+.bottom-workout-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* ========== NOTIFICATION ========== */
 .notif {
   position: fixed;
@@ -926,14 +934,19 @@ header {
 .notif.blue { border-color: var(--blue); color: var(--blue); }
 
 /* ========== RESPONSIVE ========== */
+body { padding-bottom: 90px; }
+
 @media (max-width: 640px) {
   header { padding: 24px 16px 0; }
   .content-wrap, .tabs-wrap { padding-left: 16px; padding-right: 16px; }
   .stats-bar { flex-wrap: wrap; }
   .stat-item { min-width: calc(50% - 1px); }
   .header-top { flex-direction: column; }
-  .timer-widget { width: 100%; }
   .exercise-table th:nth-child(4), .exercise-table td:nth-child(4) { display: none; }
+  .bottom-bar { flex-wrap: wrap; padding: 8px 14px; gap: 6px; }
+  .bottom-divider { display: none; }
+  .bottom-section { flex: 1 1 45%; }
+  .bottom-progress { width: 50px; }
 }
 </style>
 </head>
@@ -952,23 +965,6 @@ header {
       <div class="brand-sub">Ipertrofia Estrema & Ricomposizione</div>
     </div>
 
-    <!-- TIMER WIDGET -->
-    <div class="timer-widget">
-      <div class="timer-label">⏱ Recupero / Timer</div>
-      <div class="timer-display" id="timerDisplay">01:30</div>
-      <div class="timer-progress"><div class="timer-progress-fill" id="timerProgress"></div></div>
-      <div class="rest-label">Preset recupero:</div>
-      <div class="rest-presets">
-        <button class="preset-btn" onclick="setRestTimer(45)">45s</button>
-        <button class="preset-btn active" onclick="setRestTimer(60)">60s</button>
-        <button class="preset-btn" onclick="setRestTimer(90)">90s</button>
-        <button class="preset-btn" onclick="setRestTimer(120)">2m</button>
-      </div>
-      <div class="timer-controls">
-        <button class="timer-btn primary" id="timerStartBtn" onclick="toggleTimer()">START</button>
-        <button class="timer-btn" onclick="resetTimer()">RESET</button>
-      </div>
-    </div>
   </div>
 
   <!-- STATS BAR -->
@@ -1360,16 +1356,40 @@ header {
 
 </div>
 
-<!-- WORKOUT BANNER -->
-<div class="workout-banner" id="workoutBanner">
-  <div>
-    <div class="banner-label">WORKOUT IN CORSO</div>
-    <div class="banner-time" id="bannerTime">00:00</div>
+<!-- BOTTOM BAR: always visible, timer recupero + timer allenamento -->
+<div class="bottom-bar" id="bottomBar">
+
+  <!-- SEZIONE RECUPERO -->
+  <div class="bottom-section rest-section">
+    <div class="bottom-section-label">⏱ RECUPERO</div>
+    <div class="bottom-timer-display" id="timerDisplay">01:30</div>
+    <div class="timer-progress bottom-progress"><div class="timer-progress-fill" id="timerProgress"></div></div>
+    <div class="bottom-presets">
+      <button class="preset-btn" onclick="setRestTimer(45)">45s</button>
+      <button class="preset-btn" onclick="setRestTimer(60)">60s</button>
+      <button class="preset-btn active" onclick="setRestTimer(90)">90s</button>
+      <button class="preset-btn" onclick="setRestTimer(120)">2m</button>
+    </div>
+    <div class="bottom-controls">
+      <button class="timer-btn primary" id="timerStartBtn" onclick="toggleTimer()">START</button>
+      <button class="timer-btn" onclick="resetTimer()">RESET</button>
+    </div>
   </div>
-  <div style="text-align:center">
-    <div class="banner-label" id="bannerDay" style="margin-bottom:4px"></div>
+
+  <!-- DIVISORE -->
+  <div class="bottom-divider"></div>
+
+  <!-- SEZIONE WORKOUT -->
+  <div class="bottom-section workout-section">
+    <div class="bottom-section-label">🔥 ALLENAMENTO</div>
+    <div class="bottom-timer-display workout-time" id="bannerTime">00:00</div>
+    <div class="banner-label" id="bannerDay" style="margin-bottom:6px; min-height:14px"></div>
+    <div class="bottom-workout-btns">
+      <div class="workout-idle-msg" id="workoutIdleMsg">Premi INIZIA nel tuo giorno</div>
+      <button class="banner-stop" id="bottomStopBtn" onclick="stopWorkout()" style="display:none">⬛ STOP</button>
+    </div>
   </div>
-  <button class="banner-stop" onclick="stopWorkout()">⬛ STOP</button>
+
 </div>
 
 <script>
@@ -1471,7 +1491,8 @@ function startWorkout(day) {
   btn.textContent = '⬛ STOP';
   btn.classList.add('running');
   elapsed.classList.add('visible');
-  document.getElementById('workoutBanner').classList.add('visible');
+  document.getElementById('bottomStopBtn').style.display = 'inline-block';
+  document.getElementById('workoutIdleMsg').style.display = 'none';
   const dayNames = {lunedi:'Lunedì',martedi:'Martedì',giovedi:'Giovedì',venerdi:'Venerdì',sabato:'Sabato'};
   document.getElementById('bannerDay').textContent = dayNames[day] || '';
   showNotif('🔥 Allenamento iniziato! Dai tutto.', '');
@@ -1491,7 +1512,10 @@ function stopWorkout() {
   const elapsed = document.getElementById('elapsed-' + currentWorkout);
   if (btn) { btn.textContent = '▶ INIZIA'; btn.classList.remove('running'); }
   if (elapsed) elapsed.classList.remove('visible');
-  document.getElementById('workoutBanner').classList.remove('visible');
+  document.getElementById('bottomStopBtn').style.display = 'none';
+  document.getElementById('workoutIdleMsg').style.display = 'block';
+  document.getElementById('bannerTime').textContent = '00:00';
+  document.getElementById('bannerDay').textContent = '';
   showNotif(`💪 Allenamento completato: ${min} min. Ottimo lavoro!`, 'green');
   currentWorkout = null;
   workoutElapsed = 0;
