@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPER SYSTEM 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --dark: #0f0f0f;
+  --surface: #141414;
+  --card: #1a1a1a;
+  --border: #222;
+  --border-bright: #333;
+  --text: #e8e8e8;
+  --muted: #666;
+  --faint: #333;
+  --orange: #FF4D00;
+  --orange-dim: #cc3d00;
+  --amber: #FF8C00;
+  --yellow: #FFD700;
+  --red: #E8001A;
+  --pink: #FF1654;
+  --blue: #0A84FF;
+  --green: #00D46A;
+  --glow-orange: 0 0 30px rgba(255,77,0,0.4), 0 0 60px rgba(255,77,0,0.15);
+  --glow-red: 0 0 20px rgba(232,0,26,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ========== HEADER ========== */
+header {
+  position: relative;
+  padding: 40px 24px 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: -40px; right: -60px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 220px;
+  color: rgba(255,77,0,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.brand-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 10vw, 88px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff 0%, #ffaa55 50%, var(--orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ========== WORKOUT TIMER ========== */
+.timer-widget {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 12px;
+  padding: 20px 24px;
+  min-width: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-widget::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+
+.timer-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.timer-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--orange);
+  line-height: 1;
+  letter-spacing: 3px;
+  transition: all 0.1s;
+}
+
+.timer-display.alert {
+  color: var(--red);
+  text-shadow: var(--glow-red);
+  animation: pulse-red 0.5s infinite alternate;
+}
+
+@keyframes pulse-red {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.timer-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.timer-btn {
+  background: none;
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.timer-btn:hover { border-color: var(--orange); color: var(--orange); }
+.timer-btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+.timer-btn.primary:hover { background: var(--orange-dim); }
+
+.rest-presets {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover, .preset-btn.active {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.rest-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: 'Barlow Condensed';
+  letter-spacing: 2px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ========== PROGRESS BAR ========== */
+.timer-progress {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.timer-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--yellow));
+  width: 0%;
+  transition: width 1s linear;
+  border-radius: 2px;
+}
+
+/* ========== STATS BAR ========== */
+.stats-bar {
+  display: flex;
+  gap: 0;
+  margin: 32px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 16px 20px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.stat-key {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ========== DIVIDER ========== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  margin: 32px 0;
+  opacity: 0.4;
+}
+
+/* ========== TABS ========== */
+.tabs-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab-btn:hover { color: var(--text); }
+
+.tab-btn.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+.tab-btn.special { color: var(--amber); }
+.tab-btn.special.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+.tab-btn .day-badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-bright);
+  margin-right: 6px;
+  vertical-align: middle;
+  transition: all 0.2s;
+}
+
+.tab-btn.active .day-badge { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+.tab-btn.rest-day .day-badge { background: var(--blue); }
+.tab-btn.rest-day.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+/* ========== CONTENT ========== */
+.content-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+}
+
+.day-content {
+  display: none;
+  animation: slideUp 0.35s cubic-bezier(.16,1,.3,1);
+}
+
+.day-content.active { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== DAY HEADER ========== */
+.day-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.day-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: rgba(255,77,0,0.12);
+  line-height: 1;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+.day-info {
+  flex: 1;
+}
+
+.day-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.day-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* START WORKOUT BUTTON */
+.start-btn {
+  background: linear-gradient(135deg, var(--orange), var(--red));
+  border: none;
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  padding: 14px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(255,77,0,0.35);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.start-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s;
+}
+
+.start-btn:hover::after { left: 150%; }
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,77,0,0.5); }
+.start-btn:active { transform: translateY(0); }
+
+.start-btn.running {
+  background: linear-gradient(135deg, var(--red), #8B0000);
+  animation: glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(232,0,26,0.4); }
+  50% { box-shadow: 0 4px 40px rgba(232,0,26,0.7); }
+}
+
+.workout-elapsed {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--orange);
+  display: none;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.workout-elapsed.visible { display: block; }
+
+/* ========== CHECKLIST ========== */
+.checklist-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-bright), transparent);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  margin-bottom: 8px;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.checklist-item:hover { border-color: var(--border-bright); border-left-color: var(--amber); }
+
+.checklist-item.rest { border-left-color: var(--blue); }
+.checklist-item.completed {
+  opacity: 0.45;
+  border-left-color: var(--green) !important;
+}
+
+.checklist-item.completed label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.checklist-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-bright);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.checklist-item input[type="checkbox"]:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.checklist-item input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px; left: 1px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.checklist-item label {
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* ========== EXERCISE TABLE ========== */
+.exercise-section {
+  margin-bottom: 32px;
+}
+
+.exercise-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.exercise-table thead tr th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.exercise-row {
+  background: var(--card);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.exercise-row td {
+  padding: 14px 16px;
+  font-size: 14px;
+  vertical-align: top;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.exercise-row td:first-child {
+  border-left: 1px solid var(--border);
+  border-radius: 6px 0 0 6px;
+  border-left: 3px solid var(--orange);
+}
+
+.exercise-row td:last-child {
+  border-right: 1px solid var(--border);
+  border-radius: 0 6px 6px 0;
+}
+
+.exercise-row:hover td { background: #1e1e1e; }
+.exercise-row.done td { opacity: 0.4; }
+.exercise-row.done td:first-child { border-left-color: var(--green); }
+
+.exercise-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.exercise-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.tag-rir0 { background: var(--red); color: #fff; }
+.tag-drop { background: var(--pink); color: #fff; }
+.tag-new { background: var(--green); color: #000; }
+
+.sets-reps {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--orange);
+}
+
+.recovery {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.note-text {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.check-exercise {
+  background: none;
+  border: 1px solid var(--border-bright);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.check-exercise:hover { border-color: var(--green); color: var(--green); }
+.check-exercise.done-btn { background: var(--green); border-color: var(--green); color: #fff; }
+
+.start-rest-btn {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  color: var(--blue);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.start-rest-btn:hover { border-color: var(--blue); background: rgba(10,132,255,0.1); }
+
+.td-action {
+  width: 80px;
+  text-align: right;
+  vertical-align: middle;
+}
+
+/* ========== WARMUP ========== */
+.warmup-table thead tr th {
+  color: var(--amber);
+}
+
+.warmup-row td:first-child {
+  border-left: 3px solid var(--amber);
+}
+
+/* ========== SCIENCE BOX ========== */
+.science-box {
+  background: rgba(10,132,255,0.06);
+  border: 1px solid rgba(10,132,255,0.2);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.science-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--blue), transparent);
+}
+
+.science-box h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.science-box p, .science-box li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #bbb;
+}
+
+.science-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.science-box li {
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+
+.science-box li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+}
+
+/* ========== REST DAY ========== */
+.rest-block {
+  background: rgba(10,132,255,0.05);
+  border: 1px solid rgba(10,132,255,0.15);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.rest-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.rest-message {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.rest-sub {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ========== MOTIVATIONAL BAR ========== */
+.moto-bar {
+  background: linear-gradient(135deg, #1a0800, #0f0f0f);
+  border: 1px solid rgba(255,77,0,0.2);
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.moto-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.moto-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.moto-text span {
+  color: var(--muted);
+  font-weight: 300;
+  text-transform: none;
+  font-size: 13px;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ========== PROGRESS TRACKER ========== */
+.week-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.week-day {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.week-day.done { background: var(--green); }
+.week-day.today { background: var(--orange); animation: blink-orange 1.5s infinite; }
+
+@keyframes blink-orange {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* ========== WORKOUT RUNNING OVERLAY ========== */
+.workout-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(90deg, #0f0f0f, #1a0800, #0f0f0f);
+  border-top: 2px solid var(--orange);
+  padding: 12px 24px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  box-shadow: 0 -4px 30px rgba(255,77,0,0.2);
+}
+
+.workout-banner.visible { display: flex; }
+
+.banner-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--orange);
+  letter-spacing: 4px;
+}
+
+.banner-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.banner-stop {
+  background: none;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.banner-stop:hover { background: var(--red); color: #fff; }
+
+/* ========== NOTIFICATION ========== */
+.notif {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--card);
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--orange);
+  z-index: 200;
+  transform: translateX(120%);
+  transition: transform 0.3s cubic-bezier(.16,1,.3,1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.notif.show { transform: translateX(0); }
+.notif.green { border-color: var(--green); color: var(--green); }
+.notif.blue { border-color: var(--blue); color: var(--blue); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  header { padding: 24px 16px 0; }
+  .content-wrap, .tabs-wrap { padding-left: 16px; padding-right: 16px; }
+  .stats-bar { flex-wrap: wrap; }
+  .stat-item { min-width: calc(50% - 1px); }
+  .header-top { flex-direction: column; }
+  .timer-widget { width: 100%; }
+  .exercise-table th:nth-child(4), .exercise-table td:nth-child(4) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-bg">HYPER</div>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-eyebrow">⚡ Marzo — Luglio 2026</div>
+      <div class="brand-title">HYPER<br>SYSTEM</div>
+      <div class="brand-sub">Ipertrofia Estrema & Ricomposizione</div>
+    </div>
+
+    <!-- TIMER WIDGET -->
+    <div class="timer-widget">
+      <div class="timer-label">⏱ Recupero / Timer</div>
+      <div class="timer-display" id="timerDisplay">01:30</div>
+      <div class="timer-progress"><div class="timer-progress-fill" id="timerProgress"></div></div>
+      <div class="rest-label">Preset recupero:</div>
+      <div class="rest-presets">
+        <button class="preset-btn" onclick="setRestTimer(45)">45s</button>
+        <button class="preset-btn active" onclick="setRestTimer(60)">60s</button>
+        <button class="preset-btn" onclick="setRestTimer(90)">90s</button>
+        <button class="preset-btn" onclick="setRestTimer(120)">2m</button>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn primary" id="timerStartBtn" onclick="toggleTimer()">START</button>
+        <button class="timer-btn" onclick="resetTimer()">RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" style="margin-top:28px;">
+    <div class="stat-item">
+      <div class="stat-value" id="statTarget">2700</div>
+      <div class="stat-key">Kcal Target</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">165g</div>
+      <div class="stat-key">Proteine/giorno</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statExDone">0</div>
+      <div class="stat-key">Esercizi Fatti</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statWeekDay">—</div>
+      <div class="stat-key">Giorno Settimana</div>
+    </div>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrap" style="margin-top:32px;">
+  <div class="tabs">
+    <button class="tab-btn special active" onclick="showDay('guida', this)"><span class="day-badge"></span>Motore</button>
+    <button class="tab-btn" onclick="showDay('lunedi', this)"><span class="day-badge"></span>Lunedì</button>
+    <button class="tab-btn" onclick="showDay('martedi', this)"><span class="day-badge"></span>Martedì</button>
+    <button class="tab-btn rest-day" onclick="showDay('mercoledi', this)"><span class="day-badge"></span>Mercoledì</button>
+    <button class="tab-btn" onclick="showDay('giovedi', this)"><span class="day-badge"></span>Giovedì</button>
+    <button class="tab-btn" onclick="showDay('venerdi', this)"><span class="day-badge"></span>Venerdì</button>
+    <button class="tab-btn" onclick="showDay('sabato', this)"><span class="day-badge"></span>Sabato</button>
+    <button class="tab-btn rest-day" onclick="showDay('domenica', this)"><span class="day-badge"></span>Domenica</button>
+  </div>
+  <div class="section-divider"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- GUIDA -->
+  <div id="guida" class="day-content active">
+    <div class="day-header">
+      <div class="day-number">00</div>
+      <div class="day-info">
+        <div class="day-title">Il Motore dell'Ipertrofia</div>
+        <div class="day-subtitle">Leggi prima di allenarti — Ogni volta</div>
+      </div>
+    </div>
+    <div class="science-box">
+      <h3>🥩 1. Nutrizione "Lean Bulk" — Surplus Calorico</h3>
+      <p>Sei a ~80kg con un BMR di 1918 kcal. Per costruire tessuto nuovo VELOCEMENTE, devi mangiare di più. Obiettivo: <strong style="color:#fff">2600-2800 kcal</strong> nei giorni di allenamento. Regola d'oro: devi assumere <strong style="color:#fff">160-170g di proteine al giorno</strong>. Senza questo surplus, l'allenamento intenso ti svuoterà invece di riempirti.</p>
+    </div>
+    <div class="science-box">
+      <h3>🔥 2. Intensità — RIR 0 e Drop Set</h3>
+      <ul>
+        <li><span class="tag tag-rir0">CEDIMENTO RIR 0</span> — Sugli esercizi di isolamento, l'ultima ripetizione deve essere fisicamente impossibile da finire mantenendo la postura corretta. Zero riserva.</li>
+        <li style="margin-top:10px"><span class="tag tag-drop">DROP SET</span> — Sull'ultima serie indicata: vai a cedimento, poi dimezza il peso IMMEDIATAMENTE (no pausa) e continua fino a cedere di nuovo. Stress metabolico massimo.</li>
+        <li style="margin-top:10px"><strong style="color:#fff">Esercizi base (RIR 1-2):</strong> su stacchi, spinte e trazioni lascia SEMPRE 1-2 rip in canna per proteggere nervi e tendini.</li>
+      </ul>
+    </div>
+    <div class="science-box">
+      <h3>📈 3. Sovraccarico Progressivo — La Legge Assoluta</h3>
+      <p>Segna il peso di ogni esercizio nel telefono. Ogni settimana il tuo unico scopo in palestra: <strong style="color:#fff">1 ripetizione in più, oppure 1 kg in più</strong> rispetto alla settimana precedente. Senza progressione, non c'è ipertrofia.</p>
+    </div>
+    <div class="science-box">
+      <h3>🛌 4. Recupero — Dove Avviene la Crescita</h3>
+      <p>I muscoli crescono quando <em>dormi</em>, non quando ti alleni. 7-8 ore di sonno è non negoziabile. Magnesio bisglicinate serale, NSDR (Non Sleep Deep Rest) da 20 min nei giorni di recupero. Vitamina D e Omega-3 ogni giorno.</p>
+    </div>
+  </div>
+
+  <!-- LUNEDÌ -->
+  <div id="lunedi" class="day-content">
+    <div class="day-header">
+      <div class="day-number">01</div>
+      <div class="day-info">
+        <div class="day-title">Schiena, Postura & Trapezi</div>
+        <div class="day-subtitle">Lunedì — Volume Dorsale Massimo</div>
+      </div>
+      <div style="text-align:center">
+        <button class="start-btn" id="startBtn-lunedi" onclick="startWorkout('lunedi')">▶ INIZIA</button>
+        <div class="workout-elapsed" id="elapsed-lunedi">00:00</div>
+      </div>
+    </div>
+
+    <div class="moto-bar">
+      <div class="moto-icon">🔱</div>
+      <div class="moto-text">La schiena larga non mente.
+        <span>Ogni ripetizione costruisce la V-Shape. Stringi le scapole come se volessero toccarsi.</span>
+      </div>
+    </div>
+
+    <div class="checklist-section">
+      <div class="section-label">Pre-Allenamento</div>
+      <div class="checklist-item" onclick="toggleCheckItem(this)">
+        <input type="checkbox" onchange="toggleCheck(this)">
+        <label>Surplus calorico + 160g Proteine oggi. Collagene pre-workout.</label>
+      </div>
+    </div>
+
+    <div class="exercise-section">
+      <div class="section-label">🔥 Riscaldamento Cuffia & Scapole (2 Giri)</div>
+      <table class="exercise-table warmup-table">
+        <thead><tr><th>Esercizio</th><th>Rip / Tempo</th><th>Azione</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row warmup-row">
+            <td><span class="exercise-name">Isometria Extrarotazione elastico</span></td>
+            <td><span class="sets-reps" style="color:var(--amber)">30-45 sec</span><br><small style="color:var(--muted)">per braccio</small></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row warmup-row">
+            <td><span class="exercise-name">Band Pull-Aparts</span></td>
+            <td><span class="sets-reps" style="color:var(--amber)">15 lente</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row warmup-row">
+            <td><span class="exercise-name">Scapular Push-Ups</span></td>
+            <td><span class="sets-reps" style="color:var(--amber)">10-12</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exercise-section">
+      <div class="section-label">Allenamento Massa</div>
+      <table class="exercise-table">
+        <thead><tr><th>Esercizio</th><th>Serie × Rip</th><th>Rec.</th><th>Note</th><th>Fine</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Lat Machine / Trazioni presa neutra</span></td>
+            <td><span class="sets-reps">4×8-10</span></td>
+            <td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td>
+            <td><span class="note-text">RIR 1-2. Massima estensione in alto.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Rematore manubri su panca inclinata</span></td>
+            <td><span class="sets-reps">4×10-12</span></td>
+            <td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td>
+            <td><span class="note-text">RIR 1-2. Stringi forte le scapole.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Pullover con manubrio</span></td>
+            <td><span class="sets-reps">3×10-12</span></td>
+            <td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td>
+            <td><span class="note-text">RIR 1. Allarga la cassa toracica.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Face Pulls al cavo (corda)</span><div class="exercise-tags"><span class="tag tag-rir0">RIR 0 ultima serie</span></div></td>
+            <td><span class="sets-reps">4×15</span></td>
+            <td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td>
+            <td><span class="note-text">Bruciore estremo. Tira con i gomiti alti.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Scrollate (Shrugs) con manubri</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td>
+            <td><span class="sets-reps">3×12-15</span></td>
+            <td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td>
+            <td><span class="note-text">Distruggi i trapezi superiori.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Estensioni isometriche collo</span></td>
+            <td><span class="sets-reps">4×10s</span></td>
+            <td><span class="recovery">45s</span><br><button class="start-rest-btn" onclick="quickRest(45)">⏱ 45s</button></td>
+            <td><span class="note-text">Spingi al massimo contro la mano.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+          <tr class="exercise-row">
+            <td><span class="exercise-name">Pallof Press (Core)</span></td>
+            <td><span class="sets-reps">3×12</span></td>
+            <td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td>
+            <td><span class="note-text">Per lato. Tieni duro l'addome.</span></td>
+            <td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MARTEDÌ -->
+  <div id="martedi" class="day-content">
+    <div class="day-header">
+      <div class="day-number">02</div>
+      <div class="day-info">
+        <div class="day-title">Gambe — Glutei, Femorali & Pump</div>
+        <div class="day-subtitle">Martedì — Lower Body Devastation</div>
+      </div>
+      <div style="text-align:center">
+        <button class="start-btn" id="startBtn-martedi" onclick="startWorkout('martedi')">▶ INIZIA</button>
+        <div class="workout-elapsed" id="elapsed-martedi">00:00</div>
+      </div>
+    </div>
+    <div class="moto-bar">
+      <div class="moto-icon">🦵</div>
+      <div class="moto-text">Le gambe portano il corpo. Allenale come se ci credessi davvero.
+        <span>Couch stretch 1 min/gamba al lavoro. Focus proteine.</span>
+      </div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Pre-Allenamento</div>
+      <div class="checklist-item" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Couch stretch (1 min/gamba) al lavoro. Carica i carboidrati.</label></div>
+    </div>
+    <div class="exercise-section">
+      <div class="section-label">Allenamento Massa</div>
+      <table class="exercise-table">
+        <thead><tr><th>Esercizio</th><th>Serie × Rip</th><th>Rec.</th><th>Note</th><th>Fine</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row"><td><span class="exercise-name">Stacchi Rumeni (RDL)</span></td><td><span class="sets-reps">4×8-10</span></td><td><span class="recovery">120s</span><br><button class="start-rest-btn" onclick="quickRest(120)">⏱ 2m</button></td><td><span class="note-text">RIR 1-2. Senti tirare i femorali.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Hip Thrust (Spinte bacino)</span></td><td><span class="sets-reps">4×10-12</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">RIR 1. Stringi i glutei 1 sec in cima.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Leg Press (Piedi alti e larghi)</span></td><td><span class="sets-reps">3×10-12</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">RIR 1. Discesa controllata.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Leg Extension (HSR - Rehab tendine)</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td><td><span class="sets-reps">4×15</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">3s su, 3s giù. Lentissimo e deliberato.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Leg Curl seduto / sdraiato</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ultima serie</span></div></td><td><span class="sets-reps">3×12</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Strappa i femorali.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Calf Raises (Polpacci in piedi / pressa)</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET massivo ultima serie</span></div></td><td><span class="sets-reps">4×15-20</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Range completo. Stretch totale in basso.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Plank sui gomiti</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ogni serie</span></div></td><td><span class="sets-reps">3×Max</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Respira. Non mollare.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MERCOLEDÌ -->
+  <div id="mercoledi" class="day-content">
+    <div class="day-header">
+      <div class="day-number">03</div>
+      <div class="day-info">
+        <div class="day-title">Recupero Attivo</div>
+        <div class="day-subtitle">Mercoledì — I muscoli crescono oggi, non in palestra</div>
+      </div>
+    </div>
+    <div class="rest-block">
+      <span class="rest-icon">⚡</span>
+      <div class="rest-message">CRESCITA IN CORSO</div>
+      <div class="rest-sub">Il tessuto muscolare si ricostruisce più grande durante il recupero. Mangia le tue proteine, riposa, e preparati per domani.</div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Protocollo Recupero</div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Integrazione base: Vitamina D3 + K2, Omega-3 alto dosaggio.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Camminata all'aperto 30-45 minuti. Luce solare = testosterone.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Stretching profondo 15 min — flessori dell'anca e psoas.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>NSDR (Non Sleep Deep Rest) 20 minuti. Riduce cortisolo del 30%.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Magnesio bisglicinate 400mg serale. Migliora qualità del sonno e sintesi proteica.</label></div>
+    </div>
+  </div>
+
+  <!-- GIOVEDÌ -->
+  <div id="giovedi" class="day-content">
+    <div class="day-header">
+      <div class="day-number">04</div>
+      <div class="day-info">
+        <div class="day-title">Petto, Spalle & Braccia 3D</div>
+        <div class="day-subtitle">Giovedì — Push Day Esplosivo</div>
+      </div>
+      <div style="text-align:center">
+        <button class="start-btn" id="startBtn-giovedi" onclick="startWorkout('giovedi')">▶ INIZIA</button>
+        <div class="workout-elapsed" id="elapsed-giovedi">00:00</div>
+      </div>
+    </div>
+    <div class="moto-bar">
+      <div class="moto-icon">💥</div>
+      <div class="moto-text">Spalle tonde. Braccia gonfie. Petto che spinge.
+        <span>Esegui il riscaldamento cuffia OBBLIGATORIAMENTE prima di caricare.</span>
+      </div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Pre-Allenamento</div>
+      <div class="checklist-item" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Surplus calorico. Riscaldamento cuffia con elastici (obbligatorio).</label></div>
+    </div>
+    <div class="exercise-section">
+      <div class="section-label">Allenamento Massa</div>
+      <table class="exercise-table">
+        <thead><tr><th>Esercizio</th><th>Serie × Rip</th><th>Rec.</th><th>Note</th><th>Fine</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row"><td><span class="exercise-name">Dumbbell Floor Press</span></td><td><span class="sets-reps">4×8-10</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">RIR 1-2. Spinta pesante ma sicura per la spalla.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Spinte manubri Panca Inclinata 30°</span></td><td><span class="sets-reps">3×10-12</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">Presa neutra. RIR 1-2.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Alzate laterali ai cavi / manubri</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td><td><span class="sets-reps">4×12-15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Spalle in fiamme. Gomiti leggermente flessi.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Hammer Curls</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ultima serie</span></div></td><td><span class="sets-reps">3×10-12</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Brachiale e brachioradiale. Potenza.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Preacher Curls (Panca Scott)</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td><td><span class="sets-reps">3×12-15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Isolamento totale bicipite. Strappa.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Pushdown tricipiti al cavo (Corda)</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ultima serie</span></div></td><td><span class="sets-reps">3×12-15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Apri le mani in basso. Contrai forte.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Estensioni tricipiti dietro nuca</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td><td><span class="sets-reps">3×10-12</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Capo lungo del tricipite. Estremo.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VENERDÌ -->
+  <div id="venerdi" class="day-content">
+    <div class="day-header">
+      <div class="day-number">05</div>
+      <div class="day-info">
+        <div class="day-title">Schiena V-Shape, Gambe & Deltoidi Post.</div>
+        <div class="day-subtitle">Venerdì — Pull Day + Posterior Chain</div>
+      </div>
+      <div style="text-align:center">
+        <button class="start-btn" id="startBtn-venerdi" onclick="startWorkout('venerdi')">▶ INIZIA</button>
+        <div class="workout-elapsed" id="elapsed-venerdi">00:00</div>
+      </div>
+    </div>
+    <div class="moto-bar">
+      <div class="moto-icon">🎯</div>
+      <div class="moto-text">Finisci la settimana forte. Niente scuse al venerdì.
+        <span>Riscaldamento cuffia elastici (1 giro). Carica i carboidrati.</span>
+      </div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Pre-Allenamento</div>
+      <div class="checklist-item" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Riscaldamento cuffia elastici (1 giro). Carica i carboidrati.</label></div>
+    </div>
+    <div class="exercise-section">
+      <div class="section-label">Allenamento Massa</div>
+      <table class="exercise-table">
+        <thead><tr><th>Esercizio</th><th>Serie × Rip</th><th>Rec.</th><th>Note</th><th>Fine</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row"><td><span class="exercise-name">Ring Rows / Pulley</span></td><td><span class="sets-reps">4×10-12</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">RIR 1. Contrai forte la schiena.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Lat Pulldown braccia tese</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET ultima serie</span></div></td><td><span class="sets-reps">3×12-15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Dorsali aperti. Senti lo stretch totale.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Croci Inverse ai cavi / manubri</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ultima serie</span></div></td><td><span class="sets-reps">3×15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Effetto 3D spalla. Deltoide posteriore.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Affondi indietro (Reverse Lunges)</span></td><td><span class="sets-reps">3×10</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">Per gamba. RIR 1-2. Controllo totale.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Leg Curl (Richiamo)</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ultima serie</span></div></td><td><span class="sets-reps">3×12-15</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Chiudi forte la settimana femorale.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Band Pull-Aparts</span></td><td><span class="sets-reps">3×20</span></td><td><span class="recovery">45s</span><br><button class="start-rest-btn" onclick="quickRest(45)">⏱ 45s</button></td><td><span class="note-text">RIR 1. Postura dritta. Finisci forte.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SABATO -->
+  <div id="sabato" class="day-content">
+    <div class="day-header">
+      <div class="day-number">06</div>
+      <div class="day-info">
+        <div class="day-title">Calisthenics & Pump a Casa</div>
+        <div class="day-subtitle">Sabato — Corpo Libero, Nessuna Scusa</div>
+      </div>
+      <div style="text-align:center">
+        <button class="start-btn" id="startBtn-sabato" onclick="startWorkout('sabato')">▶ INIZIA</button>
+        <div class="workout-elapsed" id="elapsed-sabato">00:00</div>
+      </div>
+    </div>
+    <div class="moto-bar">
+      <div class="moto-icon">🔩</div>
+      <div class="moto-text">Non serve la palestra per costruire muscolo.
+        <span>Omega-3 e proteine. Lavoro a corpo libero. Nessun attrezzo, zero alibi.</span>
+      </div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Pre-Allenamento</div>
+      <div class="checklist-item" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Omega-3 e Proteine. Setup anelli o elastici.</label></div>
+    </div>
+    <div class="exercise-section">
+      <div class="section-label">Allenamento Corpo Libero</div>
+      <table class="exercise-table">
+        <thead><tr><th>Esercizio</th><th>Serie × Rip</th><th>Rec.</th><th>Note</th><th>Fine</th></tr></thead>
+        <tbody>
+          <tr class="exercise-row"><td><span class="exercise-name">Tenuta isometrica anelli (Support Hold)</span></td><td><span class="sets-reps">4×Max sec</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Rinforzo tendineo estremo. Tieni fino a cedimento.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Piegamenti (Push-ups)</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ogni serie</span></div></td><td><span class="sets-reps">3×Max</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">Petto tocca il suolo. Estensione completa.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Pike Push-Ups (Piegamenti a V)</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ogni serie</span></div></td><td><span class="sets-reps">3×Max</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">Deltoidi in fuoco. Testa verso il suolo.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Trazioni Orizzontali (anelli / sotto tavolo)</span><div class="exercise-tags"><span class="tag tag-rir0">CEDIMENTO ogni serie</span></div></td><td><span class="sets-reps">3×Max</span></td><td><span class="recovery">90s</span><br><button class="start-rest-btn" onclick="quickRest(90)">⏱ 90s</button></td><td><span class="note-text">Scapole strette. Petto alto.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Biceps Curl elastico / anelli</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET (elastico leggero)</span></div></td><td><span class="sets-reps">3×15-20</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Contrai forte in cima. Lento in discesa.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+          <tr class="exercise-row"><td><span class="exercise-name">Triceps Extension elastico</span><div class="exercise-tags"><span class="tag tag-drop">DROP SET</span></div></td><td><span class="sets-reps">3×15-20</span></td><td><span class="recovery">60s</span><br><button class="start-rest-btn" onclick="quickRest(60)">⏱ 60s</button></td><td><span class="note-text">Braccia gonfie. Finisci alla grande.</span></td><td class="td-action"><button class="check-exercise" onclick="doneExercise(this)">✓</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DOMENICA -->
+  <div id="domenica" class="day-content">
+    <div class="day-header">
+      <div class="day-number">07</div>
+      <div class="day-info">
+        <div class="day-title">Ricarica & Riparazione</div>
+        <div class="day-subtitle">Domenica — Il Riposo è Parte del Programma</div>
+      </div>
+    </div>
+    <div class="rest-block">
+      <span class="rest-icon">🧬</span>
+      <div class="rest-message">SINTESI PROTEICA ATTIVA</div>
+      <div class="rest-sub">La settimana è completata. Oggi il corpo ricostruisce le fibre muscolari più spesse di come erano. Rispettalo.</div>
+    </div>
+    <div class="checklist-section">
+      <div class="section-label">Protocollo Domenica</div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Mangia abbondante ma pulito. Riso, pollo, verdure, grassi buoni.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Prepara i pasti per la settimana (meal prep). Salva tempo e proteine.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>NSDR profondo 20-30 minuti. Recupero sistema nervoso.</label></div>
+      <div class="checklist-item rest" onclick="toggleCheckItem(this)"><input type="checkbox" onchange="toggleCheck(this)"><label>Magnesio bisglicinate prima di dormire. Sogni anabolici.</label></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- WORKOUT BANNER -->
+<div class="workout-banner" id="workoutBanner">
+  <div>
+    <div class="banner-label">WORKOUT IN CORSO</div>
+    <div class="banner-time" id="bannerTime">00:00</div>
+  </div>
+  <div style="text-align:center">
+    <div class="banner-label" id="bannerDay" style="margin-bottom:4px"></div>
+  </div>
+  <button class="banner-stop" onclick="stopWorkout()">⬛ STOP</button>
+</div>
+
+<script>
+// ===== TIMER =====
+let timerInterval = null;
+let timerTotal = 90;
+let timerRemaining = 90;
+let timerRunning = false;
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function setRestTimer(sec) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  timerTotal = sec;
+  timerRemaining = sec;
+  if (timerRunning) { clearInterval(timerInterval); timerRunning = false; document.getElementById('timerStartBtn').textContent = 'START'; }
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const disp = document.getElementById('timerDisplay');
+  const prog = document.getElementById('timerProgress');
+  disp.textContent = formatTime(timerRemaining);
+  const pct = ((timerTotal - timerRemaining) / timerTotal) * 100;
+  prog.style.width = pct + '%';
+  if (timerRemaining <= 5 && timerRemaining > 0) { disp.classList.add('alert'); }
+  else { disp.classList.remove('alert'); }
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerStartBtn').textContent = 'START';
+  } else {
+    if (timerRemaining === 0) { timerRemaining = timerTotal; }
+    timerRunning = true;
+    document.getElementById('timerStartBtn').textContent = 'PAUSA';
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      updateTimerDisplay();
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerStartBtn').textContent = 'START';
+        showNotif('✅ Recupero terminato! Prossima serie.', 'green');
+        if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerRemaining = timerTotal;
+  document.getElementById('timerStartBtn').textContent = 'START';
+  updateTimerDisplay();
+}
+
+function quickRest(sec) {
+  clearInterval(timerInterval);
+  timerTotal = sec;
+  timerRemaining = sec;
+  timerRunning = true;
+  document.getElementById('timerStartBtn').textContent = 'PAUSA';
+  updateTimerDisplay();
+  showNotif(`⏱ Recupero ${sec}s avviato!`, '');
+  timerInterval = setInterval(() => {
+    timerRemaining--;
+    updateTimerDisplay();
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('timerStartBtn').textContent = 'START';
+      showNotif('🔥 Recupero finito! Forza!', 'green');
+      if ('vibrate' in navigator) navigator.vibrate([300, 150, 300]);
+    }
+  }, 1000);
+}
+
+// ===== WORKOUT TRACKER =====
+let workoutInterval = null;
+let workoutElapsed = 0;
+let currentWorkout = null;
+
+function startWorkout(day) {
+  if (currentWorkout === day) { stopWorkout(); return; }
+  if (currentWorkout) stopWorkout();
+  currentWorkout = day;
+  workoutElapsed = 0;
+  const btn = document.getElementById('startBtn-' + day);
+  const elapsed = document.getElementById('elapsed-' + day);
+  btn.textContent = '⬛ STOP';
+  btn.classList.add('running');
+  elapsed.classList.add('visible');
+  document.getElementById('workoutBanner').classList.add('visible');
+  const dayNames = {lunedi:'Lunedì',martedi:'Martedì',giovedi:'Giovedì',venerdi:'Venerdì',sabato:'Sabato'};
+  document.getElementById('bannerDay').textContent = dayNames[day] || '';
+  showNotif('🔥 Allenamento iniziato! Dai tutto.', '');
+  workoutInterval = setInterval(() => {
+    workoutElapsed++;
+    const t = formatTime(workoutElapsed);
+    elapsed.textContent = t;
+    document.getElementById('bannerTime').textContent = t;
+  }, 1000);
+}
+
+function stopWorkout() {
+  if (!currentWorkout) return;
+  clearInterval(workoutInterval);
+  const min = Math.floor(workoutElapsed / 60);
+  const btn = document.getElementById('startBtn-' + currentWorkout);
+  const elapsed = document.getElementById('elapsed-' + currentWorkout);
+  if (btn) { btn.textContent = '▶ INIZIA'; btn.classList.remove('running'); }
+  if (elapsed) elapsed.classList.remove('visible');
+  document.getElementById('workoutBanner').classList.remove('visible');
+  showNotif(`💪 Allenamento completato: ${min} min. Ottimo lavoro!`, 'green');
+  currentWorkout = null;
+  workoutElapsed = 0;
+}
+
+// ===== CHECKLIST =====
+function toggleCheck(checkbox) {
+  const item = checkbox.closest('.checklist-item');
+  item.classList.toggle('completed', checkbox.checked);
+  updateExerciseCount();
+}
+
+function toggleCheckItem(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('completed', cb.checked);
+  updateExerciseCount();
+}
+
+// ===== EXERCISE DONE =====
+function doneExercise(btn) {
+  const row = btn.closest('.exercise-row');
+  row.classList.toggle('done');
+  btn.classList.toggle('done-btn');
+  btn.textContent = btn.classList.contains('done-btn') ? '✓' : '✓';
+  updateExerciseCount();
+}
+
+function updateExerciseCount() {
+  const done = document.querySelectorAll('.exercise-row.done').length + document.querySelectorAll('.checklist-item.completed').length;
+  document.getElementById('statExDone').textContent = done;
+}
+
+// ===== TABS =====
+function showDay(dayId, btnEl) {
+  document.querySelectorAll('.day-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(dayId).classList.add('active');
+  if (btnEl) btnEl.classList.add('active');
+  else { const allBtns = document.querySelectorAll('.tab-btn'); /* fallback */ }
+  updateExerciseCount();
+}
+
+// ===== NOTIFICATION =====
+let notifTimeout;
+function showNotif(msg, type) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.className = 'notif show' + (type ? ' ' + type : '');
+  clearTimeout(notifTimeout);
+  notifTimeout = setTimeout(() => { el.classList.remove('show'); }, 3000);
+}
+
+// ===== INIT =====
+function init() {
+  // Auto-set today's tab
+  const days = ['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
+  const todayIdx = new Date().getDay();
+  const todayName = days[todayIdx];
+  const dayLabels = {lunedi:'LUN',martedi:'MAR',mercoledi:'MER',giovedi:'GIO',venerdi:'VEN',sabato:'SAB',domenica:'DOM'};
+  document.getElementById('statWeekDay').textContent = dayLabels[todayName] || '—';
+  updateTimerDisplay();
+}
+
+init();
+</script>
+</body>
+</html>
